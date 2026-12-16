@@ -61,10 +61,7 @@ const CATS = [
   {id:'repair',  name:'Ремонт і пайка',        icon:'solder'},
   {id:'weld',    name:'Зварювання',            icon:'flame'},
   {id:'home',    name:'Техніка для дому',      icon:'coffee'},
-  {id:'phones',  name:'Смартфони',             icon:'phone'},
-  {id:'laptops', name:'Ноутбуки і монітори',   icon:'laptop'},
-  {id:'audio',   name:'Аудіо',                 icon:'head'},
-  {id:'gadgets', name:'Гаджети і дрони',       icon:'drone'}
+  {id:'gadgets', name:'Дрони',                 icon:'drone'}
 ];
 const catName = id => (CATS.find(c => c.id === id) || {}).name || '';
 
@@ -144,15 +141,7 @@ const RAW = [
   ['h5','home','kettle','Електрочайник 1,7 л з контролем температури',1499,1799,'−17%',402,12,'є',['Потужність 2200 Вт','5 режимів температури','Підтримання тепла 30 хв','Колба з нержавіючої сталі']],
   ['h6','home','pot','Мультиварка-скороварка 5 л, 12 програм',3499,null,'NEW',118,12,'є',['Потужність 1000 Вт','12 автоматичних програм','Відкладений старт до 24 год','Чаша з антипригарним покриттям']],
 
-  ['p1','phones','phone','Смартфон Samsung Galaxy S25 Ultra 256 ГБ',52999,57999,'−8%',128,12,'є',['Екран 6,9" Dynamic AMOLED 120 Гц','Камера 200 Мп, зум 5x','Акумулятор 5000 мА·год','Стилус S Pen у комплекті']],
-  ['p2','phones','phone','Смартфон Xiaomi Redmi Note 14 Pro 8/256 ГБ',13999,15499,'−10%',356,12,'є',['Екран 6,67" AMOLED 120 Гц','Камера 200 Мп з OIS','Акумулятор 5110 мА·год, 45 Вт','Захист IP68']],
-  ['l1','laptops','laptop','Ноутбук Apple MacBook Air 13" M4 16/512 ГБ',58499,null,'NEW',64,12,'є',['Чип Apple M4','16 ГБ пам\'яті, SSD 512 ГБ','Екран Liquid Retina 13,6"','До 18 год роботи']],
-  ['l2','laptops','tv','Монітор 27" QHD 165 Гц IPS',9799,11499,'−15%',156,36,'є',['Роздільність 2560×1440','IPS, 1 мс, 165 Гц','HDMI 2.0 + DisplayPort','Регулювання висоти']],
-  ['a1','audio','head','Навушники Sony WH-1000XM6 Black',13499,17999,'−25%',211,12,'є',['Активне шумозаглушення','До 30 год роботи','Мультипідключення двох пристроїв','Швидкий заряд: 3 хв = 3 год']],
-  ['a2','audio','speaker','Портативна колонка JBL Charge 6',6999,null,null,98,12,'є',['Потужність 45 Вт','Захист IP68','До 24 год роботи','Функція павербанка']],
   ['d1','gadgets','drone','Квадрокоптер DJI Mini 4 Pro Fly More Combo',41999,44999,'−7%',87,12,'мало',['Вага до 249 г','Відео 4K/60 HDR','Всенаправлене уникнення перешкод','3 акумулятори в комплекті']],
-  ['d2','gadgets','watch','Смарт-годинник Apple Watch Series 11 45 мм',19999,null,'NEW',42,12,'є',['Always-On Retina дисплей','ЕКГ, пульс, кисень у крові','GPS, водозахист 50 м','До 24 год роботи']],
-  ['d3','gadgets','bank','Павербанк 30000 мА·год 65 Вт PD',2199,2799,'−21%',340,12,'є',['Ємність 30000 мА·год','Швидкий заряд PD 65 Вт — живить ноутбук','3 виходи: 2×USB-C, USB-A','Цифровий індикатор заряду']]
 ];
 
 /* ---------- фото товарів (Wikimedia Commons, вільні ліцензії) ----------
@@ -202,14 +191,7 @@ const PHOTOS = {
   h4:[WM+'d/db/Air_Purifier_%28Levoit_LV-H133%29_%2849317867758%29.jpg/500px-Air_Purifier_%28Levoit_LV-H133%29_%2849317867758%29.jpg',CP+'Air_Purifier_(Levoit_LV-H133)_(49317867758).jpg','Home Air Quality Guides','CC BY-SA 2.0'],
   h5:[WM+'6/67/Breville.jpg/500px-Breville.jpg',CP+'Breville.jpg','Smoth 007','CC BY-SA 2.0'],
   h6:[WM+'7/72/Instant_Pot_%2849907000991%29.jpg/500px-Instant_Pot_%2849907000991%29.jpg',CP+'Instant_Pot_(49907000991).jpg','Ajay Suresh','CC BY 2.0'],
-  p1:[WM+'2/25/Samsung_Galaxy_S25_Ultra_Titanium_Silverblue.jpg/500px-Samsung_Galaxy_S25_Ultra_Titanium_Silverblue.jpg',CP+'Samsung_Galaxy_S25_Ultra_Titanium_Silverblue.jpg','Alvis Jean','CC BY-SA 4.0'],
-  p2:[WM+'d/d4/Xiaomi_Redmi_Note_10_Pro.jpg/500px-Xiaomi_Redmi_Note_10_Pro.jpg',CP+'Xiaomi_Redmi_Note_10_Pro.jpg','Petar Milošević','CC BY-SA 4.0'],
-  l1:[WM+'9/9f/M2_Macbook_Air_Starlight_model.jpg/500px-M2_Macbook_Air_Starlight_model.jpg',CP+'M2_Macbook_Air_Starlight_model.jpg','KKPCW (Kyu3)','CC BY-SA 4.0'],
-  a1:[WM+'b/b2/Sony_Headphones_%2840476165073%29.jpg/500px-Sony_Headphones_%2840476165073%29.jpg',CP+'Sony_Headphones_(40476165073).jpg','Wutthichai Charoenburi','CC BY 2.0'],
-  a2:[WM+'e/ef/JBL_Charge_4_2v2.jpg/500px-JBL_Charge_4_2v2.jpg',CP+'JBL_Charge_4_2v2.jpg','Singlespeedfahrer','CC0'],
   d1:[WM+'9/94/2024_Dron_DJI_Mini_4_Pro_%2801%29.jpg/500px-2024_Dron_DJI_Mini_4_Pro_%2801%29.jpg',CP+'2024_Dron_DJI_Mini_4_Pro_(01).jpg','Jacek Halicki','CC BY-SA 4.0'],
-  d2:[WM+'9/9b/AppleWatch_Series_4_Nike_40mm.jpg/500px-AppleWatch_Series_4_Nike_40mm.jpg',CP+'AppleWatch_Series_4_Nike_40mm.jpg','Dnkography','CC BY-SA 4.0'],
-  d3:[WM+'8/83/2023_Powerbank_Green_Cell_PowerPlay_20_%283%29.jpg/500px-2023_Powerbank_Green_Cell_PowerPlay_20_%283%29.jpg',CP+'2023_Powerbank_Green_Cell_PowerPlay_20_(3).jpg','Jacek Halicki','CC BY-SA 4.0']
 };
 PHOTOS.cap35 = PHOTOS.cap63; PHOTOS.hs64 = PHOTOS.hs;
 const P = RAW.map(([id,cat,icon,title,price,old,badge,rev,war,stock,specs], i) => ({id,cat,icon,title,price,old,badge,rev,war,stock,specs,pop:i}));
@@ -224,11 +206,14 @@ let cart = store.get('shv_cart', {});   // {id: qty}
 for (const id in cart) if (!byId(id)) delete cart[id];
 let favs = store.get('shv_favs', []).filter(byId);
 let state = {cat:'all', q:'', sort:'pop'};
+const PAGE = 12;   // скільки товарів показувати одразу
+let shown = PAGE;
 const save = () => { store.set('shv_cart', cart); store.set('shv_favs', favs); counters(); };
 
 /* ---------- каталог ---------- */
 const cnt = id => P.filter(p => p.cat === id).length;
-$('#cats').innerHTML = CATS.map(c => `<a href="#hits" class="cat" data-cat="${c.id}"><div class="ic">${svg(c.icon)}</div><span>${c.name}</span><small>${cnt(c.id)} товарів</small></a>`).join('');
+const items = n => n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'товар' : [2,3,4].includes(n % 10) && ![12,13,14].includes(n % 100) ? 'товари' : 'товарів');
+$('#cats').innerHTML = CATS.map(c => `<a href="#hits" class="cat" data-cat="${c.id}"><div class="ic">${svg(c.icon)}</div><span>${c.name}</span><small>${items(cnt(c.id))}</small></a>`).join('');
 $('#menuList').innerHTML = `<a href="#hits" data-cat="all">Усі товари</a>` + CATS.map(c => `<a href="#hits" data-cat="${c.id}">${c.name}</a>`).join('') + `<a href="#hits" data-cat="sale">Зі знижкою</a>`;
 $('#footCats').innerHTML = CATS.map(c => `<li><a href="#hits" data-cat="${c.id}">${c.name}</a></li>`).join('');
 $('#chips').innerHTML = [['all','Усі'],...CATS.map(c => [c.id,c.name]),['sale','Зі знижкою'],['fav','Обране ♥']].map(([id,n]) => `<button class="chip" data-cat="${id}">${n}</button>`).join('');
@@ -257,15 +242,18 @@ function render() {
   if (q) list = P.filter(p => (p.title + ' ' + catName(p.cat) + ' ' + p.specs.join(' ')).toLowerCase().includes(q));
   const s = state.sort;
   list.sort((a, b) => s === 'cheap' ? a.price - b.price : s === 'exp' ? b.price - a.price : s === 'sale' ? (b.old ? (b.old - b.price) / b.old : 0) - (a.old ? (a.old - a.price) / a.old : 0) : a.pop - b.pop);
-  $('#prods').innerHTML = list.map(card).join('');
+  $('#prods').innerHTML = list.slice(0, shown).map(card).join('');
   $('#empty').hidden = list.length > 0;
+  const rest = list.length - shown;
+  $('#more').hidden = rest <= 0;
+  $('#more').textContent = `Показати ще ${Math.min(rest, PAGE)} з ${rest}`;
   $('#hitsTitle').textContent = q ? `Пошук: «${state.q}» — ${list.length}` :
     state.cat === 'all' ? 'Усі товари' : state.cat === 'sale' ? 'Товари зі знижкою' : state.cat === 'fav' ? 'Обране' : catName(state.cat);
   $$('.chip,.cat').forEach(el => el.classList.toggle('on', !q && el.dataset.cat === state.cat));
 }
 
 function setCat(cat, scroll = true) {
-  state.cat = cat; state.q = ''; $('#q').value = '';
+  shown = PAGE; state.cat = cat; state.q = ''; $('#q').value = '';
   render(); $('#menu').classList.remove('open');
   if (scroll) $('#hits').scrollIntoView({behavior:'smooth'});
 }
@@ -388,8 +376,9 @@ $('#mClose').addEventListener('click', closeAll);
 $('#overlay').addEventListener('click', closeAll);
 $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeAll(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
-$('#sort').addEventListener('change', e => { state.sort = e.target.value; render(); });
-$('#q').addEventListener('input', e => { state.q = e.target.value; render(); });
+$('#sort').addEventListener('change', e => { state.sort = e.target.value; shown = PAGE; render(); });
+$('#q').addEventListener('input', e => { state.q = e.target.value; shown = PAGE; render(); });
+$('#more').addEventListener('click', () => { shown += PAGE; render(); });
 $('#searchForm').addEventListener('submit', e => { e.preventDefault(); state.q = $('#q').value; render(); $('#hits').scrollIntoView({behavior:'smooth'}); });
 
 document.addEventListener('submit', e => {
