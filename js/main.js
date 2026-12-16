@@ -214,7 +214,9 @@ const save = () => { store.set('shv_cart', cart); store.set('shv_favs', favs); c
 const cnt = id => P.filter(p => p.cat === id).length;
 const items = n => n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'товар' : [2,3,4].includes(n % 10) && ![12,13,14].includes(n % 100) ? 'товари' : 'товарів');
 $('#cats').innerHTML = CATS.map(c => `<a href="#hits" class="cat" data-cat="${c.id}"><div class="ic">${svg(c.icon)}</div><span>${c.name}</span><small>${items(cnt(c.id))}</small></a>`).join('');
-$('#menuList').innerHTML = `<a href="#hits" data-cat="all">Усі товари</a>` + CATS.map(c => `<a href="#hits" data-cat="${c.id}">${c.name}</a>`).join('') + `<a href="#hits" data-cat="sale">Зі знижкою</a>`;
+I.tag = '<path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/>';
+$('#menuList').innerHTML = [['all','Усі товари','kit',P.length], ...CATS.map(c => [c.id, c.name, c.icon, cnt(c.id)]), ['sale','Зі знижкою','tag',P.filter(p => p.old).length]]
+  .map(([id, n, ic, k]) => `<a href="#hits" data-cat="${id}">${svg(ic)}<span>${n}</span><small>${k}</small></a>`).join('');
 $('#footCats').innerHTML = CATS.map(c => `<li><a href="#hits" data-cat="${c.id}">${c.name}</a></li>`).join('');
 $('#chips').innerHTML = [['all','Усі'],...CATS.map(c => [c.id,c.name]),['sale','Зі знижкою'],['fav','Обране ♥']].map(([id,n]) => `<button class="chip" data-cat="${id}">${n}</button>`).join('');
 
@@ -370,12 +372,13 @@ document.addEventListener('click', e => {
 });
 $('#cartBtn').addEventListener('click', e => { e.preventDefault(); openCart(); });
 $('#favBtn').addEventListener('click', e => { e.preventDefault(); if (!favs.length) { toast('Обране порожнє — натисніть ♡ на товарі'); return; } setCat('fav'); });
-$('#catBtn').addEventListener('click', () => $('#menu').classList.toggle('open'));
+$('#catBtn').addEventListener('click', () => { const o = $('#menu').classList.toggle('open'); $('#catBtn').setAttribute('aria-expanded', o); });
+document.addEventListener('click', e => { if (!e.target.closest('#menu, #catBtn')) { $('#menu').classList.remove('open'); $('#catBtn').setAttribute('aria-expanded', false); } });
 $('#dClose').addEventListener('click', closeAll);
 $('#mClose').addEventListener('click', closeAll);
 $('#overlay').addEventListener('click', closeAll);
 $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeAll(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeAll(); $('#menu').classList.remove('open'); } });
 $('#sort').addEventListener('change', e => { state.sort = e.target.value; shown = PAGE; render(); });
 $('#q').addEventListener('input', e => { state.q = e.target.value; shown = PAGE; render(); });
 $('#more').addEventListener('click', () => { shown += PAGE; render(); });
