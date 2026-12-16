@@ -264,3 +264,62 @@ body.lock{overflow:hidden}
 .credits ul{columns:3 260px;margin-top:10px}
 .credits li{list-style:none;margin-bottom:4px;break-inside:avoid}
 .credits a{color:var(--accent)}
+/* v4: верстка — сповіщення, «показати ще», категорії, мобільна версія */
+.toast{visibility:hidden}
+.toast.on{visibility:visible}
+.more{display:flex;margin:26px auto 0;justify-content:center;min-width:260px;cursor:pointer;font-size:15px}
+.more[hidden]{display:none}
+.cats{grid-template-columns:repeat(8,minmax(0,1fr))}
+.cat{padding:18px 10px}
+.prod h3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:66px}
+.hero-grid{align-items:stretch}
+@media(max-width:1100px){.cats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1000px){.side{grid-template-columns:1fr 1fr}.mini{padding:20px}.mini b{font-size:18px}.mini .big{font-size:32px}}
+@media(max-width:640px){
+  section{padding:28px 0}
+  .hero{padding:16px 0}
+  .banner{min-height:0;padding:26px 22px}
+  .banner h1{font-size:30px}
+  .banner p{font-size:15px;margin:12px 0 20px}
+  .banner::after{width:220px;height:220px;right:-80px;bottom:-80px}
+  .btns .btn{padding:12px 18px;font-size:14px}
+  .side{gap:12px}
+  .mini{padding:16px;gap:10px}
+  .mini .tag{font-size:11px;padding:3px 8px}
+  .mini b{font-size:14px;line-height:1.3}
+  .mini .big{font-size:26px}
+  .sec-head h2{font-size:24px}
+  .cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .cat{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:10px;align-items:center;text-align:left;padding:12px}
+  .cat .ic{width:40px;height:40px;margin:0;grid-row:span 2}
+  .cat small{margin-top:0}
+  .cat svg{width:22px;height:22px}
+  .cat span{font-size:13px;line-height:1.25}
+  .cat small{font-size:11px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px 16px;padding:0 20px 4px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none}
+  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .prod{padding:10px}
+  .pimg{height:120px;margin-bottom:10px}
+  .pimg svg{width:56px;height:56px}
+  .prod h3{font-size:13px;min-height:52px}
+  .prod .spec{display:none}
+  .stars{font-size:11px;margin:4px 0}
+  .stock{font-size:11px;margin-bottom:6px}
+  .price{font-size:17px}
+  .old{font-size:11px}
+  .cart{width:38px;height:38px}
+  .cart svg{width:19px;height:19px}
+  .badge{top:8px;left:8px;font-size:11px;padding:2px 6px}
+  .prod .fav{top:6px;right:6px;width:30px;height:30px}
+  .adv{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .adv div{padding:16px}
+  .adv b{font-size:15px}
+  .adv p{font-size:13px}
+  .stats b{font-size:24px}
+  .stats div{padding:14px}
+  .cbox{padding:22px}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .fgrid>div:first-child{grid-column:1/-1}
+}
